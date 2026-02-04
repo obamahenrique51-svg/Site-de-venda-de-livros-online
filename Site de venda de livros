@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Livraria Digital Premium</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f5f6fa}
+    header{background:#0a3d62;color:#fff;padding:30px;text-align:center}
+    header h1{margin:0;font-size:26px}
+    header p{margin:8px 0 0}
+    .container{max-width:1200px;margin:auto;padding:20px}
+    h2{color:#0a3d62;margin-top:40px}
+    .books{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+    .book{background:#fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+    .book img{width:100%;height:240px;object-fit:cover;border-radius:10px}
+    .book h3{font-size:15px;margin:10px 0 5px}
+    .category{font-size:12px;color:#555}
+    .price{color:#27ae60;font-weight:bold;margin:6px 0}
+    .button{display:block;margin-top:8px;padding:10px;background:#25d366;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold}
+    footer{background:#0a3d62;color:#fff;text-align:center;padding:20px;margin-top:40px}
+  </style>
+</head>
+<body><header>
+  <h1>📚 Livraria Digital Premium</h1>
+  <p>Livros digitais de qualidade • Compra rápida via WhatsApp</p>
+</header><div class="container"><h2>📚 Catálogo Completo – 200 Livros</h2>
+<p>Finanças, Romance, Terror, Educação (Primário, Secundário e Faculdade)</p><div class="books" id="books"></div></div><footer>
+  <p>📲 WhatsApp: 846986876 • © 2026 Livraria Digital Premium</p>
+</footer><script>
+  const booksDiv = document.getElementById('books');
+  const whatsapp = 'https://wa.me/258846986876';
+
+  const categories = [
+    {name:'Finanças', start:1, end:50, base:null},
+    {name:'Romance', start:51, end:100, base:null},
+    {name:'Terror', start:101, end:150, base:null},
+    {name:'Educação', start:151, end:200, base:null}
+  ];
+
+  const romanceBooks = [
+    'Amor Além do Tempo','Corações Entrelaçados','Promessa de Amor','Destino a Dois','Cartas para Você','O Amor Mora Aqui','Segredos do Coração','Entre Beijos e Silêncios','Quando Te Encontrei','Amor Inesperado',
+    'Laços Eternos','Paixão Proibida','O Som do Amor','Almas Conectadas','Para Sempre Nós Dois','Noites de Romance','Um Amor Verdadeiro','Caminhos do Amor','O Último Abraço','Sonhos a Dois',
+    'Amar Outra Vez','Além da Paixão','O Primeiro Amor','Doce Encontro','Vidas Cruzadas','Juras de Amor','Um Lugar no Coração','Amor em Palavras','História de Nós','Entre Dois Mundos',
+    'O Amor que Cura','Luzes do Coração','Um Novo Começo','Destino do Amor','O Amor Não Tem Fim','Entre Promessas','O Poder do Amor','Laços do Destino','Quando o Amor Chega','Amor sem Medo',
+    'Um Amor para Sempre','Cartas de Amor','Coração Valente','Além do Sentimento','O Amor Verdadeiro','Caminhos do Coração','Entre Nós Dois','Amor Infinito','Promessas Eternas'
+  ];
+
+  const terrorBooks = [
+    'A Casa das Sombras','Noite Sem Fim','O Chamado das Trevas','Sussurros no Escuro','A Maldição','O Olhar do Medo','Sombras do Passado','O Quarto Proibido','Vozes na Escuridão','O Último Grito',
+    'A Floresta Negra','Medo Profundo','O Ritual','A Presença','Além da Escuridão','O Espelho Amaldiçoado','A Porta Vermelha','O Silêncio Mortal','Cemitério das Almas','A Entidade',
+    'O Pacto','A Casa Abandonada','O Visitante','Pesadelos Reais','A Marca','O Chamado Final','Sombras Vivas','O Jogo do Medo','A Escuridão Interior','O Último Suspiro',
+    'A Seita','O Labirinto do Medo','A Maldição do Vale','O Demónio Interior','No Fundo do Abismo','A Noite Proibida','O Sussurro','A Última Porta','O Horror Invisível','A Presença Oculta',
+    'O Medo Não Dorme','A Casa do Fim','O Grito Silencioso','O Sangue da Noite','A Escuridão Final'
+  ];
+
+  const educationBooks = [
+    'Matemática Essencial','Português Prático','Ciências Naturais','História Geral','Geografia Moderna','Matemática Aplicada','Física Fundamental','Química Básica','Biologia Viva','Educação Cívica',
+    'Matemática Avançada','Física Moderna','Química Orgânica','Biologia Humana','Introdução à Economia','Contabilidade Básica','Gestão de Empresas','Direito Básico','Estatística Aplicada','Economia Geral',
+    'Macroeconomia','Microeconomia','Administração Pública','Gestão Financeira','Marketing Essencial','Empreendedorismo','Tecnologias da Informação','Programação Básica','Informática Aplicada','Metodologia Científica',
+    'Psicologia Educacional','Sociologia Geral','Filosofia','Gestão de Projetos','Economia Africana','Matemática Financeira','Introdução ao Direito','Gestão Escolar','Didática Moderna','Pedagogia',
+    'Educação Inclusiva','Ensino Digital','Pesquisa Académica','Gestão Universitária','Economia Internacional','Planeamento Estratégico','Estudos Sociais','Ciência Política','Educação Financeira Escolar'
+  ];
+
+  const financeBooks = [
+    'Pai Rico, Pai Pobre','As 48 Leis do Poder','O Homem Mais Rico da Babilónia','Segredos da Mente Milionária','Quem Pensa Enriquece',
+    'O Investidor Inteligente','Os Segredos da Mente Milionária','Trabalhe 4 Horas por Semana','Do Mil ao Milhão','O Código do Dinheiro',
+    'A Psicologia Financeira','O Lado Positivo do Fracasso','O Jeito Warren Buffett de Investir','O Poder do Hábito Financeiro','Educação Financeira',
+    'A Bola de Neve','Capital no Século XXI','O Milionário Mora ao Lado','O Caminho Simples para a Riqueza','Dinheiro: Domine o Jogo',
+    'Investimentos Inteligentes','O Livro Negro do Empreendedor','Pense e Enriqueça','Mentalidade Milionária','Riqueza em Ação',
+    'A Ciência de Ficar Rico','O Segredo da Prosperidade','O Investidor de Bom Senso','Finanças Pessoais para Iniciantes','Empreender com Sucesso',
+    'O Manual do Investidor','Liberdade Financeira','Riqueza Duradoura','O Jogo do Dinheiro','Finanças Descomplicadas',
+    'Aprenda a Investir','Riqueza Consciente','Planejamento Financeiro','Dinheiro Sem Medo','O Poder da Disciplina Financeira',
+    'Economia para Todos','Finanças na Prática','O Segredo dos Ricos','Como Fazer o Dinheiro Trabalhar','O Caminho da Prosperidade'
+  ];
+
+  categories.forEach(cat => {
+    for(let i = cat.start; i <= cat.end; i++){
+      const price = 300 + (i % 5) * 50;
+      const book = document.createElement('div');
+      book.className = 'book';
+
+      let title = '';
+      if(cat.name === 'Finanças'){
+        title = financeBooks[i-1];
+      } else if(cat.name === 'Romance'){
+        title = romanceBooks[i-51];
+      } else if(cat.name === 'Terror'){
+        title = terrorBooks[i-101];
+      } else if(cat.name === 'Educação'){
+        title = educationBooks[i-151];
+      }
+
+      book.innerHTML = `
+        <img src="https://picsum.photos/300/400?random=${i}">
+        <h3>${title}</h3>
+        <div class="category">${cat.name}</div>
+        <div class="price">${price} MT</div>
+        <a class="button" href="${whatsapp}">Comprar</a>
+      `;
+      booksDiv.appendChild(book);
+    }
+  });
+</script></body>
+</html>
